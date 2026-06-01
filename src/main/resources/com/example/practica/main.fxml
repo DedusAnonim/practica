@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" alignment="TOP_CENTER" prefWidth="750" prefHeight="700"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.practica.MainController">
+
+    <Label text="Курсы иностранного языка" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <TitledPane text="Добавить студента" animated="false">
+        <GridPane hgap="10" vgap="10">
+            <Label text="Имя:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Телефон:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="phoneField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="emailField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Button text="Добавить" onAction="#onAddStudent" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+    <TitledPane text="Подать заявку" animated="false">
+        <GridPane hgap="10" vgap="10">
+            <Label text="ID студента:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="studentIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Язык:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="languageField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Уровень:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="levelField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Интенсивность:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="intensityField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <Button text="Подать" onAction="#onAddApplication" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+
+    <HBox spacing="20" alignment="CENTER">
+        <Button text="Показать статистику" onAction="#onShowStats"/>
+        <Button text="Показать группы" onAction="#onShowGroups"/>
+        <Button text="Показать студентов" onAction="#onShowStudents"/>
+        <Button text="Отметить оплату" onAction="#onMarkPayment"/>
+        <Button text="Очистить всё" onAction="#onClearAll"/>
+    </HBox>
+
+    <TextArea fx:id="logArea" VBox.vgrow="ALWAYS" prefHeight="300"/>
+</VBox>
